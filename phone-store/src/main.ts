@@ -8,6 +8,7 @@ import cors from "cors";
 import { authController } from "./auth/auth.controller";
 import { usersController } from "./users/users.controller";
 import { vendorController } from "./vendor/vendor.controller";
+import { productController } from "./product/product.controller";
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use(
 app.use("/auth", authController);
 app.use("/userProfile", usersController);
 app.use("/vendor", vendorController);
+app.use("/product", productController);
 
 app.listen(process.env.PORT, () => {
   try {
