@@ -1,4 +1,4 @@
-import { Response, Router } from "express";
+import { Request, Response, Router } from "express";
 import { authMiddleware } from "../auth/auth.middleware";
 import { AuthRequest } from "../auth/auth.interface";
 import { productSchemaZod } from "./product.dto";
@@ -48,15 +48,9 @@ productController.post(
 productController.get(
   "/",
   authMiddleware,
-  async (req: AuthRequest, res: Response) => {
+  async (req: Request, res: Response) => {
     try {
-      const userId = req.user?.id;
-
-      if (!userId) {
-        return res.status(401).json({ message: "Unauthorized" });
-      }
-
-      const product = await productService.getAllProducts(userId);
+      const product = await productService.GetAllProducts();
       res
         .status(200)
         .json({ message: "Product Get SuccessFull", data: product });

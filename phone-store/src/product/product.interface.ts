@@ -7,6 +7,7 @@ export interface ProductInterface extends Document {
   productDescription: string;
   productPrice: number;
   productImage: string;
+  discount: number;
   productCategory: string;
   productBrand: string;
   productStock: number;

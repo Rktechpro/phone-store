@@ -13,6 +13,7 @@ export const CreateProduct = async (
     productCategory: data.productCategory,
     productBrand: data.productBrand,
     productImage: `/uploads/${filename}`,
+    discount: data.discount,
     productPrice: data.productPrice,
     productStock: data.productStock,
     productRating: data.productRating,
@@ -23,11 +24,12 @@ export const CreateProduct = async (
 
   return newProduct;
 };
-export const getAllProducts = async (userId: string) => {
-  const products = await productModel
-    .find({ vendorId: userId })
-    .lean()
-    .sort({ createdAt: -1 });
+
+export const GetAllProducts = async () => {
+  const products = await productModel.find().sort({
+    createdAt: -1,
+  });
+
   return products;
 };
 
@@ -50,6 +52,7 @@ export const updateProduct = async (
     productBrand: data.productBrand,
     productImage: `/uploads/${filename}`,
     productPrice: data.productPrice,
+    discount: data.discount,
     productStock: data.productStock,
     productRating: data.productRating,
     productReviews: data.productReviews,
