@@ -15,6 +15,8 @@ export const productSchemaZod = z.object({
 
   productBrand: z.string().min(2),
 
+  discount: z.number().default(0),
+
   productPrice: z.coerce.number().min(0),
 
   productStock: z.coerce.number().min(0),

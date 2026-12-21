@@ -9,6 +9,8 @@ import { authController } from "./auth/auth.controller";
 import { usersController } from "./users/users.controller";
 import { vendorController } from "./vendor/vendor.controller";
 import { productController } from "./product/product.controller";
+import { cartController } from "./cart/cart.controller";
+import { orderController } from "./order/order.controller";
 
 const app = express();
 
@@ -28,6 +30,8 @@ app.use("/auth", authController);
 app.use("/userProfile", usersController);
 app.use("/vendor", vendorController);
 app.use("/product", productController);
+app.use("/cart", cartController);
+app.use("/order", orderController);
 
 app.listen(process.env.PORT, () => {
   try {

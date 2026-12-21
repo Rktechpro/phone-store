@@ -54,6 +54,11 @@ const productSchema = new Schema<ProductInterface>(
       required: true,
       min: 0,
     },
+    discount: {
+      type: Number,
+      required: true,
+      default: 0,
+    },
 
     productRating: {
       type: Number,
@@ -75,4 +80,4 @@ productSchema.pre("save", function () {
   this.productId = shortid.generate().toUpperCase();
 });
 
-export const productModel = model("Product", productSchema);
+export const productModel = model("product", productSchema);
