@@ -1,0 +1,15 @@
+import { Document, Types } from "mongoose";
+import { PaymentStatus } from "./payment.enum";
+
+export interface paymentInterface extends Document {
+  orderId: Types.ObjectId;
+  userId: Types.ObjectId;
+  amount: number;
+  currency: string;
+  razorpayOrderId: string;
+  razorpayPaymentId?: string;
+  razorpaySignature?: string;
+  status: PaymentStatus;
+  createdAt: Date;
+  updatedAt: Date;
+}
