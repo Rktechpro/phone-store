@@ -177,7 +177,7 @@ const Layout: FC<ChildrenInterface> = ({ children }) => {
                 </Dropdown>
               ) : (
                 <Link
-                  href="/login"
+                  href="/auth"
                   className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg text-sm font-semibold transition-colors"
                 >
                   <LogIn size={18} />
