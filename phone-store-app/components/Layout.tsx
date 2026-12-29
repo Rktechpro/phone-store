@@ -2,7 +2,7 @@
 
 import type { FC } from "react";
 import type ChildrenInterface from "@/interface/children.interface";
-import { Avatar, Dropdown } from "antd";
+import { Avatar, Dropdown, message } from "antd";
 import {
   ShoppingBag,
   ShoppingCart,
@@ -21,14 +21,19 @@ import {
 
 import Link from "next/link";
 import { useState } from "react";
-import { usePathname } from "next/navigation";
-
+import { usePathname, useRouter } from "next/navigation";
+import { httpRequest } from "@/lib/httpRequest";
+import useSWR from "swr";
+import { Fetcher } from "@/lib/fetch.url";
+import { catchError } from "@/lib/catch.error";
 const Layout: FC<ChildrenInterface> = ({ children }) => {
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [shopOpen, setShopOpen] = useState(false);
+  const { data } = useSWR("/auth/profile", Fetcher);
 
-  const isLoggedIn = false;
+  const isLoggedIn = data;
 
   const menu = [
     { label: "Home", href: "/" },
@@ -47,17 +52,20 @@ const Layout: FC<ChildrenInterface> = ({ children }) => {
     { label: "Xiaomi", href: "/products?brand=xiaomi" },
   ];
 
-  const blacklists = ["/app"];
-
-  const isBlacklist = blacklists.some((path) => pathname.startsWith(path));
-
   const handleLogout = async () => {
     try {
-      // Add your logout API logic here
-    } catch (error) {
-      console.error(error);
+      const { data } = await httpRequest.post("/auth/logout");
+      message.success(data.message);
+      router.push("/auth");
+      router.refresh();
+    } catch (err) {
+      catchError(err);
     }
   };
+
+  const blacklists = ["/app", "/admin", "/vandor"];
+
+  const isBlacklist = blacklists.some((path) => pathname.startsWith(path));
 
   if (isBlacklist) {
     return <>{children}</>;

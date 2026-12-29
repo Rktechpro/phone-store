@@ -5,8 +5,8 @@ import { httpRequest } from "@/lib/httpRequest";
 import { message } from "antd";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-
-type UserRole = "Admin" | "Customer" | "Vandor";
+import { useAuthStore } from "../store/auth.store";
+import { UserRole } from "../types/types.auth";
 
 export const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -20,6 +20,8 @@ export const Auth = () => {
     role: "Customer" as UserRole,
   });
 
+  const setAuth = useAuthStore((state) => state.setUser);
+
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
@@ -28,12 +30,13 @@ export const Auth = () => {
       [e.target.name]: e.target.value,
     });
   };
-
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
+
     try {
-      const endPoint = isLogin ? "/auth/login" : "/auth/signup";
+      const endpoint = isLogin ? "/auth/login" : "/auth/signup";
+
       const payload = isLogin
         ? {
             email: formData.email,
@@ -46,10 +49,29 @@ export const Auth = () => {
             password: formData.password,
             role: formData.role,
           };
-      const respose = await httpRequest.post(`${endPoint}`, payload);
-      message.success(respose.data.message);
-    } catch (err) {
-      catchError(err);
+      const response = await httpRequest.post(endpoint, payload);
+
+      const user = response.data.data?.user;
+
+      if (!user) {
+        throw new Error("User data not received from server");
+      }
+
+      setAuth(user);
+
+      message.success(response.data.message);
+
+      if (user.role === "Admin") {
+        router.replace("/admin/dashboard");
+      } else if (user.role === "Vandor") {
+        router.replace("/vandor/dashboard");
+      } else if (user.role === "Customer") {
+        router.replace("/");
+      }
+    } catch (error) {
+      catchError(error);
+    } finally {
+      setLoading(false);
     }
   };
 
