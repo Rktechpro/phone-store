@@ -34,11 +34,13 @@ export const GetAllProducts = async () => {
 };
 
 export const updateProduct = async (
+  productId: string,
   userId: string,
   data: ProductDTO,
   filename: string,
 ) => {
   const product = await productModel.findOne({
+    _id: productId,
     vendorId: userId,
   });
   if (!product) {
@@ -68,7 +70,7 @@ export const updateProduct = async (
 
 export const deleteProduct = async (userId: string, productId: string) => {
   const deletedProduct = await productModel.findOneAndDelete({
-    _id: productId,
+    productId: productId,
     vendorId: userId,
   });
 

@@ -62,7 +62,7 @@ productController.get(
 );
 
 productController.put(
-  "/update-product",
+  "/update-product/:productId",
   authMiddleware,
   upload.single("productImage"),
   async (req: AuthRequest, res: Response) => {
@@ -70,6 +70,7 @@ productController.put(
       const userId = req.user?.id;
       const body = req.body;
       const filename = req.file?.filename;
+      const productId = String(req.params.productId);
 
       if (!userId) {
         return res.status(401).json({ message: "Unauthorized" });
@@ -85,6 +86,7 @@ productController.put(
       if (!result.success)
         return res.status(401).json({ message: result.error.issues });
       const product = await productService.updateProduct(
+        productId,
         userId,
         result.data,
         filename,
@@ -100,12 +102,12 @@ productController.put(
 );
 
 productController.delete(
-  "/delete-product/:id",
+  "/delete-product/:productId",
   authMiddleware,
   async (req: AuthRequest, res: Response) => {
     try {
       const userId = req.user?.id;
-      const { id } = req.params;
+      const productId = req.params.productId;
 
       if (!userId) {
         return res.status(401).json({
@@ -113,13 +115,16 @@ productController.delete(
         });
       }
 
-      if (typeof id !== "string") {
+      if (typeof productId !== "string") {
         return res.status(400).json({
           message: "Invalid product ID",
         });
       }
 
-      const deletedProduct = await productService.deleteProduct(userId, id);
+      const deletedProduct = await productService.deleteProduct(
+        userId,
+        productId,
+      );
 
       return res.status(200).json({
         message: "Product deleted successfully",

@@ -40,7 +40,6 @@ const productSchema = new Schema<ProductInterface>(
 
     productImage: {
       type: String,
-      required: true,
     },
 
     productPrice: {
@@ -75,6 +74,11 @@ const productSchema = new Schema<ProductInterface>(
   },
   { timestamps: true },
 );
+
+productSchema.index({ vendorId: 1 });
+productSchema.index({ productCategory: 1, productBrand: 1 });
+productSchema.index({ productPrice: 1 });
+productSchema.index({ createdAt: -1 });
 
 productSchema.pre("save", function () {
   this.productId = shortid.generate().toUpperCase();

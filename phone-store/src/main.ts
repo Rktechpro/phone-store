@@ -2,7 +2,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 import mongoose from "mongoose";
-import express from "express";
+import express, { Request, Response } from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import { authController } from "./auth/auth.controller";
@@ -25,6 +25,7 @@ app.use(
     credentials: true,
   }),
 );
+app.use("/uploads", express.static("uploads"));
 
 app.use("/auth", authController);
 app.use("/userProfile", usersController);
@@ -32,6 +33,10 @@ app.use("/vendor", vendorController);
 app.use("/product", productController);
 app.use("/cart", cartController);
 app.use("/order", orderController);
+
+app.get("/", (req: Request, res: Response) => {
+  res.json({ message: "Api is Working" });
+});
 
 app.listen(process.env.PORT, () => {
   try {
