@@ -158,7 +158,7 @@ const Layout: FC<ChildrenInterface> = ({ children }) => {
                       </div>
 
                       <Link
-                        href="/profile"
+                        href="/user"
                         className="block px-2 py-2 text-sm hover:text-red-600"
                       >
                         My Profile
